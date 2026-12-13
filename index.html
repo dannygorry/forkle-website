@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forkle: cook the videos you save</title>
+    <meta
+      name="description"
+      content="Forkle turns the cooking videos you save into proper recipe cards: ingredients with amounts, step-by-step method and a photo of the dish. Coming soon to Google Play."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Forkle" />
+    <meta property="og:title" content="Forkle: saved it? Now cook it." />
+    <meta
+      property="og:description"
+      content="Share a saved cooking video, a recipe link or a cookbook photo. Forkle writes a clean recipe card. Coming soon to Google Play."
+    />
+    <!-- og:image and twitter:image must be full URLs once the site has a domain, e.g. https://example.com/og-image.png -->
+    <meta property="og:image" content="og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Forkle: Saved it? Now cook it. A bowl of crispy chilli beef." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Forkle: saved it? Now cook it." />
+    <meta
+      name="twitter:description"
+      content="Share a saved cooking video, a recipe link or a cookbook photo. Forkle writes a clean recipe card."
+    />
+    <meta name="twitter:image" content="og-image.png" />
+    <meta name="theme-color" content="#F4F3F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="tableG" cx=".3" cy=".2" r="1">
+          <stop offset="0" stop-color="#6a5646" />
+          <stop offset="0.45" stop-color="#3b2f26" />
+          <stop offset="1" stop-color="#1a1512" />
+        </radialGradient>
+        <radialGradient id="bowlG" cx=".38" cy=".32" r=".75">
+          <stop offset="0" stop-color="#57514b" />
+          <stop offset="0.55" stop-color="#2c2825" />
+          <stop offset="1" stop-color="#151312" />
+        </radialGradient>
+        <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b3aa9d" />
+          <stop offset="0.45" stop-color="#3a3531" />
+          <stop offset="1" stop-color="#151312" />
+        </linearGradient>
+        <radialGradient id="bowlInG" cx=".55" cy=".6" r=".6">
+          <stop offset="0" stop-color="#24201d" />
+          <stop offset="1" stop-color="#100e0d" />
+        </radialGradient>
+        <radialGradient id="sauceG" cx=".42" cy=".38" r=".7">
+          <stop offset="0" stop-color="#a8441c" />
+          <stop offset="0.55" stop-color="#6d2410" />
+          <stop offset="1" stop-color="#3a1309" />
+        </radialGradient>
+        <linearGradient id="beefG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e08a3e" />
+          <stop offset="0.4" stop-color="#a4491a" />
+          <stop offset="1" stop-color="#55220b" />
+        </linearGradient>
+        <linearGradient id="pepG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0643f" />
+          <stop offset="1" stop-color="#a8211a" />
+        </linearGradient>
+        <radialGradient id="creamG" cx=".38" cy=".32" r=".75">
+          <stop offset="0" stop-color="#fdfaf4" />
+          <stop offset="0.65" stop-color="#e7dfd1" />
+          <stop offset="1" stop-color="#bfb39f" />
+        </radialGradient>
+        <radialGradient id="creamInG" cx=".55" cy=".6" r=".6">
+          <stop offset="0" stop-color="#f3ede3" />
+          <stop offset="1" stop-color="#d6ccbb" />
+        </radialGradient>
+        <radialGradient id="orzoG" cx=".42" cy=".38" r=".7">
+          <stop offset="0" stop-color="#f3dfa6" />
+          <stop offset="1" stop-color="#c79e52" />
+        </radialGradient>
+        <linearGradient id="clothG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ddd2c0" />
+          <stop offset="1" stop-color="#a99b85" />
+        </linearGradient>
+        <linearGradient id="stickG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a07656" />
+          <stop offset="1" stop-color="#5a3c27" />
+        </linearGradient>
+        <linearGradient id="lemonG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fbe27a" />
+          <stop offset="1" stop-color="#d9a92c" />
+        </linearGradient>
+        <radialGradient id="shadowG" cx="0.5" cy="0.5" r=".5">
+          <stop offset="0%" stop-color="#0b0806" stop-opacity="0.750" />
+          <stop offset="19%" stop-color="#0b0806" stop-opacity="0.553" />
+          <stop offset="34%" stop-color="#0b0806" stop-opacity="0.406" />
+          <stop offset="47%" stop-color="#0b0806" stop-opacity="0.286" />
+          <stop offset="56.5%" stop-color="#0b0806" stop-opacity="0.209" />
+          <stop offset="65%" stop-color="#0b0806" stop-opacity="0.146" />
+          <stop offset="73%" stop-color="#0b0806" stop-opacity="0.095" />
+          <stop offset="80.2%" stop-color="#0b0806" stop-opacity="0.056" />
+          <stop offset="86.1%" stop-color="#0b0806" stop-opacity="0.032" />
+          <stop offset="91%" stop-color="#0b0806" stop-opacity="0.016" />
+          <stop offset="95.2%" stop-color="#0b0806" stop-opacity="0.006" />
+          <stop offset="98.2%" stop-color="#0b0806" stop-opacity="0.002" />
+          <stop offset="100%" stop-color="#0b0806" stop-opacity="0.000" />
+        </radialGradient>
+      </defs>
+      <symbol id="beef" viewBox="0 0 400 400">
+        <circle cx="222" cy="226" r="190" fill="url(#shadowG)" />
+        <circle cx="200" cy="200" r="172" fill="url(#bowlG)" />
+        <circle cx="200" cy="200" r="170.5" fill="none" stroke="url(#rimG)" stroke-width="3" />
+        <circle cx="200" cy="200" r="146" fill="url(#bowlInG)" />
+        <ellipse cx="200" cy="205" rx="130" ry="127" fill="url(#sauceG)" />
+        <g transform="translate(167 139) rotate(96)">
+          <rect x="-36" y="-11" width="72" height="23" rx="11" fill="url(#beefG)" />
+          <path
+            d="M-26 -6Q0 -10 24 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(174 121) rotate(78)">
+          <rect x="-35" y="-11" width="69" height="22" rx="11" fill="url(#beefG)" />
+          <path
+            d="M-25 -6Q0 -10 23 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(186 267) rotate(113)">
+          <rect x="-30" y="-12" width="61" height="24" rx="12" fill="url(#beefG)" />
+          <path
+            d="M-20 -6Q0 -11 18 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(285 220) rotate(8)">
+          <rect x="-33" y="-15" width="67" height="30" rx="15" fill="url(#beefG)" />
+          <path
+            d="M-23 -7Q0 -14 21 -7"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(268 165) rotate(56)">
+          <rect x="-31" y="-11" width="61" height="23" rx="11" fill="url(#beefG)" />
+          <path
+            d="M-21 -6Q0 -10 19 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(260 144) rotate(67)">
+          <rect x="-35" y="-14" width="71" height="27" rx="14" fill="url(#beefG)" />
+          <path
+            d="M-25 -7Q0 -13 23 -7"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(209 122) rotate(122)">
+          <rect x="-30" y="-12" width="59" height="24" rx="12" fill="url(#beefG)" />
+          <path
+            d="M-20 -6Q0 -11 18 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(186 170) rotate(54)">
+          <rect x="-35" y="-13" width="71" height="26" rx="13" fill="url(#beefG)" />
+          <path
+            d="M-25 -6Q0 -12 23 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(256 243) rotate(95)">
+          <rect x="-32" y="-13" width="63" height="27" rx="13" fill="url(#beefG)" />
+          <path
+            d="M-22 -7Q0 -12 20 -7"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(271 249) rotate(21)">
+          <rect x="-32" y="-15" width="64" height="30" rx="15" fill="url(#beefG)" />
+          <path
+            d="M-22 -7Q0 -14 20 -7"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(184 254) rotate(7)">
+          <rect x="-31" y="-13" width="61" height="26" rx="13" fill="url(#beefG)" />
+          <path
+            d="M-21 -6Q0 -12 19 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(232 255) rotate(56)">
+          <rect x="-35" y="-15" width="71" height="29" rx="15" fill="url(#beefG)" />
+          <path
+            d="M-25 -7Q0 -14 23 -7"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(237 223) rotate(151)">
+          <rect x="-35" y="-13" width="71" height="26" rx="13" fill="url(#beefG)" />
+          <path
+            d="M-25 -6Q0 -12 23 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(284 200) rotate(126)">
+          <rect x="-36" y="-11" width="73" height="22" rx="11" fill="url(#beefG)" />
+          <path
+            d="M-26 -6Q0 -10 24 -6"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <g transform="translate(261 164) rotate(4)">
+          <rect x="-33" y="-14" width="66" height="27" rx="14" fill="url(#beefG)" />
+          <path
+            d="M-23 -7Q0 -13 21 -7"
+            fill="none"
+            stroke="#f6c287"
+            stroke-opacity=".55"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+        <rect x="170" y="134" width="44" height="10" rx="5" fill="url(#pepG)" transform="rotate(21 192 139)" />
+        <rect x="104" y="150" width="44" height="10" rx="5" fill="url(#pepG)" transform="rotate(70 126 155)" />
+        <rect x="168" y="210" width="44" height="10" rx="5" fill="url(#pepG)" transform="rotate(159 190 215)" />
+        <rect x="242" y="273" width="44" height="10" rx="5" fill="url(#pepG)" transform="rotate(50 264 278)" />
+        <rect x="161" y="172" width="44" height="10" rx="5" fill="url(#pepG)" transform="rotate(159 183 177)" />
+        <rect x="113" y="146" width="44" height="10" rx="5" fill="url(#pepG)" transform="rotate(42 135 151)" />
+        <circle cx="197" cy="225" r="7" fill="#f4c49a" stroke="#d3301f" stroke-width="3.5" />
+        <circle cx="198" cy="224" r="1.6" fill="#fff1d6" />
+        <circle cx="182" cy="176" r="7" fill="#f4c49a" stroke="#d3301f" stroke-width="3.5" />
+        <circle cx="183" cy="175" r="1.6" fill="#fff1d6" />
+        <circle cx="215" cy="305" r="7" fill="#f4c49a" stroke="#d3301f" stroke-width="3.5" />
+        <circle cx="216" cy="304" r="1.6" fill="#fff1d6" />
+        <circle cx="242" cy="208" r="7" fill="#f4c49a" stroke="#d3301f" stroke-width="3.5" />
+        <circle cx="243" cy="207" r="1.6" fill="#fff1d6" />
+        <circle cx="226" cy="244" r="7" fill="#f4c49a" stroke="#d3301f" stroke-width="3.5" />
+        <circle cx="227" cy="243" r="1.6" fill="#fff1d6" />
+        <circle cx="262" cy="287" r="7" fill="#f4c49a" stroke="#d3301f" stroke-width="3.5" />
+        <circle cx="263" cy="286" r="1.6" fill="#fff1d6" />
+        <circle cx="266" cy="181" r="7" fill="#f4c49a" stroke="#d3301f" stroke-width="3.5" />
+        <circle cx="267" cy="180" r="1.6" fill="#fff1d6" />
+        <circle cx="176" cy="111" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="232" cy="102" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="120" cy="167" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="168" cy="93" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="288" cy="232" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="117" cy="147" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="164" cy="173" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="316" cy="197" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="196" cy="107" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="106" cy="168" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="144" cy="283" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <circle cx="306" cy="212" r="6.5" fill="#cfe39b" stroke="#5f9b34" stroke-width="3" />
+        <ellipse cx="115" cy="215" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(5 115 215)" />
+        <ellipse cx="207" cy="320" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(155 207 320)" />
+        <ellipse cx="247" cy="148" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(66 247 148)" />
+        <ellipse cx="120" cy="270" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(96 120 270)" />
+        <ellipse cx="267" cy="164" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(40 267 164)" />
+        <ellipse cx="285" cy="278" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(147 285 278)" />
+        <ellipse cx="258" cy="139" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(93 258 139)" />
+        <ellipse cx="165" cy="92" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(5 165 92)" />
+        <ellipse cx="147" cy="147" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(125 147 147)" />
+        <ellipse cx="310" cy="192" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(169 310 192)" />
+        <ellipse cx="168" cy="138" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(41 168 138)" />
+        <ellipse cx="127" cy="134" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(112 127 134)" />
+        <ellipse cx="195" cy="242" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(144 195 242)" />
+        <ellipse cx="100" cy="244" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(164 100 244)" />
+        <ellipse cx="268" cy="265" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(86 268 265)" />
+        <ellipse cx="123" cy="274" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(60 123 274)" />
+        <ellipse cx="175" cy="181" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(170 175 181)" />
+        <ellipse cx="254" cy="126" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(23 254 126)" />
+        <ellipse cx="274" cy="120" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(149 274 120)" />
+        <ellipse cx="164" cy="217" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(24 164 217)" />
+        <ellipse cx="236" cy="211" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(168 236 211)" />
+        <ellipse cx="184" cy="294" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(149 184 294)" />
+        <ellipse cx="131" cy="145" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(53 131 145)" />
+        <ellipse cx="138" cy="226" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(47 138 226)" />
+        <ellipse cx="181" cy="116" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(164 181 116)" />
+        <ellipse cx="165" cy="195" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(105 165 195)" />
+        <ellipse cx="297" cy="186" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(165 297 186)" />
+        <ellipse cx="200" cy="213" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(94 200 213)" />
+        <ellipse cx="84" cy="191" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(33 84 191)" />
+        <ellipse cx="121" cy="199" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(131 121 199)" />
+        <ellipse cx="214" cy="163" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(93 214 163)" />
+        <ellipse cx="213" cy="273" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(19 213 273)" />
+        <ellipse cx="214" cy="145" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(50 214 145)" />
+        <ellipse cx="265" cy="207" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(101 265 207)" />
+        <ellipse cx="262" cy="304" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(80 262 304)" />
+        <ellipse cx="227" cy="206" rx="3.2" ry="1.7" fill="#f6ead0" transform="rotate(92 227 206)" />
+        <ellipse cx="160" cy="140" rx="60" ry="22" fill="#fff" opacity=".08" transform="rotate(-30 160 140)" />
+      </symbol>
+    </svg>
+    <header class="navb">
+      <nav class="nav wrap" aria-label="Sections">
+        <a class="logo" href="#top" data-go>Forkle</a>
+        <ul>
+          <li><a class="nl" href="#how" data-go data-k="how">How it works</a></li>
+          <li><a class="nl" href="#features" data-go data-k="features">Features</a></li>
+          <li><a class="nl" href="#recipe" data-go data-k="recipe">Sample</a></li>
+          <li><a class="nl" href="#pricing" data-go data-k="pricing">Pricing</a></li>
+          <li><a class="nl" href="#faq" data-go data-k="faq">FAQ</a></li>
+        </ul>
+        <a class="btn pri" href="#join" data-go data-focus>Get notified</a>
+      </nav>
+    </header>
+    <main class="home">
+      <section class="band inv full a-hero" id="top" data-sec="top">
+        <div class="wrap">
+          <div class="stack-y">
+            <p class="lab">Coming soon to Google Play</p>
+            <h1>Saved it?<br />Now cook it.</h1>
+            <p class="lede">
+              Forkle turns the cooking videos you save into proper recipe cards: ingredients with amounts, every step,
+              and a photo of the dish.
+            </p>
+            <form class="signup" novalidate="">
+              <label class="lab" for="email-0">Tell me when it's out</label>
+              <div class="row">
+                <input
+                  id="email-0"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required=""
+                /><button class="btn pri" type="submit">Tell me when it's out</button>
+              </div>
+              <p class="msg" role="status" aria-live="polite"></p>
+            </form>
+            <div class="btns"><span class="btn sec soon">Get it on Google Play – coming soon</span></div>
+          </div>
+          <div class="a-ph rise">
+            <div class="phone" role="img" aria-label="Forkle app showing a recipe card for crispy chilli beef">
+              <div class="scr">
+                <div class="ps-img">
+                  <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+                    <rect width="400" height="260" fill="url(#tableG)"></rect>
+                    <use href="#beef" x="50" y="-70" width="300" height="300"></use>
+                  </svg>
+                </div>
+                <div class="ps-body">
+                  <p class="lab mute">Serves 2 · 25 min</p>
+                  <p class="hd ps-title">Crispy chilli beef</p>
+                  <div class="chips">
+                    <span class="chip on">Metric</span><span class="chip">US</span><span class="chip">2 servings</span>
+                  </div>
+                  <ul class="ps-ing">
+                    <li><b>300 g</b>beef rump steak</li>
+                    <li><b>3 tbsp</b>cornflour</li>
+                    <li><b>4</b>spring onions</li>
+                    <li><b>2 tbsp</b>soy sauce</li>
+                    <li><b>3 tbsp</b>sweet chilli sauce</li>
+                  </ul>
+                  <p class="lab mute">Method</p>
+                  <p><b>1</b>&nbsp; Toss <b>300 g beef</b> with <b>3 tbsp cornflour</b> and a pinch of salt.</p>
+                  <p><b>2</b>&nbsp; Heat <b>200 ml oil</b> in a wok. Fry the beef in 2 batches until crisp.</p>
+                  <span class="btn pri ps-btn">Start cook mode</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="how" data-sec="how">
+        <div class="wrap">
+          <blockquote class="quote"><p>For people who save loads of food videos and never cook them.</p></blockquote>
+          <ol class="a-how">
+            <li>
+              <span class="hd" aria-hidden="true">Save.</span>
+              <div class="stack-y" style="--x: 0">
+                <h3>Save the video</h3>
+                <p>
+                  Spot a recipe on TikTok or Instagram? Save the video to your phone. A recipe website link or a photo
+                  of a cookbook page works too.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="hd" aria-hidden="true">Share.</span>
+              <div class="stack-y" style="--x: 0">
+                <h3>Share to Forkle</h3>
+                <p>
+                  Tap Share and pick Forkle. It listens to the video, looks at it and reads it, then writes the recipe.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="hd" aria-hidden="true">Cook.</span>
+              <div class="stack-y" style="--x: 0">
+                <h3>Cook from a clean recipe</h3>
+                <p>Title, ingredients with amounts, a step-by-step method and a photo of the finished dish.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band inv" id="features" data-sec="features">
+        <div class="wrap">
+          <p class="lab mute">Features</p>
+          <h2>Everything<br />a recipe needs.</h2>
+          <ul class="a-feat">
+            <li class="w">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                <path d="M10 9l5 3-5 3z"></path>
+              </svg>
+              <h3>Videos, links, photos</h3>
+              <p>Share a saved video, a recipe website link, or photos of a cookbook page. All three make a recipe.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>
+              <h3>Amounts in every step</h3>
+              <p>No scrolling back up. “Add 2 tbsp soy sauce” is written right into the step.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"></circle>
+                <circle cx="17" cy="9" r="2.5"></circle>
+                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3.3 0 6 2 6 5"></path>
+              </svg>
+              <h3>Change servings</h3>
+              <p>Cooking for one or for six? Every amount, in the list and in the steps, changes with it.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20h16L17 9H7z"></path>
+                <path d="M9 9a3 3 0 0 1 6 0"></path>
+              </svg>
+              <h3>Metric or US</h3>
+              <p>Grams and millilitres, or cups and ounces. Pick once and every recipe follows.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"></path></svg>
+              <h3>Ingredient swaps</h3>
+              <p>Missing something? See what you can use instead.</p>
+            </li>
+            <li class="w">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 6h10M10 12h10M10 18h10"></path>
+                <path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"></path>
+              </svg>
+              <h3>A shopping list that adds up</h3>
+              <p>Add three recipes and get one list. Two onions plus one onion is three onions.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                <path d="M3 10h18M8 3v4M16 3v4"></path>
+              </svg>
+              <h3>Week meal plan</h3>
+              <p>Put recipes on the days of the week and know what is for dinner.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l3 2M10 2h4"></path>
+              </svg>
+              <h3>Hands-free cook mode</h3>
+              <p>One step at a time, big and clear, with a timer on the steps that need one.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+              </svg>
+              <h3>Favourites, stars, notes</h3>
+              <p>Heart the keepers, give star ratings and add “I cooked this” notes for next time.</p>
+            </li>
+            <li>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4M8 8l4-4 4 4"></path>
+                <path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path>
+              </svg>
+              <h3>Backup</h3>
+              <p>Turn on auto backup and Forkle keeps a copy of your book in a folder you choose.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band" id="recipe" data-sec="recipe">
+        <div class="wrap split">
+          <div class="stack-y">
+            <p class="lab mute">The result</p>
+            <h2>This is what you get.</h2>
+            <p class="lede">One saved video in, one clean recipe out. Try it: this sample card works.</p>
+            <ul class="a-try">
+              <li>Change the servings</li>
+              <li>Switch to US cups and ounces</li>
+              <li>Start a step timer</li>
+              <li>Rate it, heart it</li>
+            </ul>
+          </div>
+          <div>
+            <article class="rc" aria-label="Sample recipe card: crispy chilli beef">
+              <div class="rc-img">
+                <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="400" height="220" fill="url(#tableG)"></rect>
+                  <use href="#beef" x="40" y="-90" width="320" height="320"></use>
+                </svg>
+              </div>
+              <div class="rc-body">
+                <p class="lab mute">Sample recipe · serves 2 as written · 25 min</p>
+                <div class="rc-head">
+                  <h3>Crispy chilli beef</h3>
+                  <button class="ib" data-act="fav" aria-label="Favourite" aria-pressed="true">
+                    <svg class="" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="tools">
+                  <div class="stepper">
+                    <button data-act="less" aria-label="Fewer servings">−</button
+                    ><output aria-live="polite">2 servings</output
+                    ><button data-act="more" aria-label="More servings">+</button>
+                  </div>
+                  <div class="seg" role="group" aria-label="Measurements">
+                    <button data-act="unit" data-u="m" aria-pressed="true">Metric</button
+                    ><button data-act="unit" data-u="us" aria-pressed="false">US</button>
+                  </div>
+                </div>
+                <p class="lab">Ingredients</p>
+                <ul class="ing">
+                  <li><b>300 g</b><span>beef rump steak, thinly sliced</span></li>
+                  <li><b>3 tbsp</b><span>cornflour</span></li>
+                  <li><b>1</b><span>red pepper, sliced</span></li>
+                  <li><b>4</b><span>spring onions, sliced</span></li>
+                  <li><b>2</b><span>garlic cloves, crushed</span></li>
+                  <li><b>1</b><span>red chilli, sliced</span></li>
+                  <li><b>3 tbsp</b><span>sweet chilli sauce</span></li>
+                  <li><b>2 tbsp</b><span>soy sauce</span></li>
+                  <li><b>1 tbsp</b><span>rice vinegar</span></li>
+                  <li><b>200 ml</b><span>vegetable oil, for frying</span></li>
+                </ul>
+                <p class="swap"><b>Swap:</b> no beef? Use 300 g firm tofu, pressed dry and cut into strips.</p>
+                <p class="lab">Method</p>
+                <ol class="meth">
+                  <li>
+                    <div>
+                      Toss <b>300 g beef</b> with <b>3 tbsp cornflour</b> and a pinch of salt until every strip is
+                      coated.
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      Heat <b>200 ml oil</b> in a wok until shimmering. Fry the beef in 2 batches until crisp, then
+                      drain on kitchen paper.<br /><button
+                        class="btn sec tmr"
+                        data-act="timer"
+                        data-k="1"
+                        data-m="4"
+                        aria-pressed="null"
+                      >
+                        Timer · 4 min
+                      </button>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      Pour off most of the oil. Stir-fry <b>1 red pepper</b>, <b>4 spring onions</b>,
+                      <b>2 garlic cloves</b> and <b>1 red chilli</b>.<br /><button
+                        class="btn sec tmr"
+                        data-act="timer"
+                        data-k="2"
+                        data-m="2"
+                        aria-pressed="null"
+                      >
+                        Timer · 2 min
+                      </button>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      Add <b>3 tbsp sweet chilli sauce</b>, <b>2 tbsp soy sauce</b> and <b>1 tbsp rice vinegar</b>.
+                      Bubble, toss the beef back in and serve straight away.<br /><button
+                        class="btn sec tmr"
+                        data-act="timer"
+                        data-k="3"
+                        data-m="1"
+                        aria-pressed="null"
+                      >
+                        Timer · 1 min
+                      </button>
+                    </div>
+                  </li>
+                </ol>
+                <div class="rate">
+                  <p class="lab">Your rating</p>
+                  <div class="stars">
+                    <button data-act="star" data-n="1" aria-label="1 star" class="on" aria-pressed="true">
+                      <svg class="" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+                      </svg></button
+                    ><button data-act="star" data-n="2" aria-label="2 stars" class="on" aria-pressed="true">
+                      <svg class="" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+                      </svg></button
+                    ><button data-act="star" data-n="3" aria-label="3 stars" class="on" aria-pressed="true">
+                      <svg class="" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+                      </svg></button
+                    ><button data-act="star" data-n="4" aria-label="4 stars" class="on" aria-pressed="true">
+                      <svg class="" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+                      </svg></button
+                    ><button data-act="star" data-n="5" aria-label="5 stars" aria-pressed="false">
+                      <svg class="" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="note">
+                  <p class="lab">I cooked this</p>
+                  <p>Half the chilli for the kids next time. Extra spring onion.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band inv" id="pricing" data-sec="pricing">
+        <div class="wrap">
+          <p class="lab mute">Pricing</p>
+          <h2>Try it free.</h2>
+          <div class="a-price">
+            <div>
+              <p class="hd">3 recipes</p>
+              <p class="lab">Free</p>
+              <p class="mute">Make your first three recipes free and see if Forkle fits your kitchen.</p>
+            </div>
+            <div>
+              <p class="hd">Then subscribe</p>
+              <p class="lab">Price coming soon</p>
+              <p class="mute">
+                Keep making recipes from videos, links and photos. Recipes you've made stay in your book.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="privacy" data-sec="privacy">
+        <div class="wrap">
+          <p class="lab mute">Privacy</p>
+          <h2>Your recipes.<br />Your phone.</h2>
+          <div class="a-priv">
+            <div>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="3"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+              </svg>
+              <h3>Nothing is sent until you agree</h3>
+              <p class="mute">
+                Forkle asks first. Until you say yes, nothing goes to the AI: recipes you add wait, and are made once
+                you agree. Change your mind any time in Settings.
+              </p>
+            </div>
+            <div>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                <path d="M11 18h2"></path>
+              </svg>
+              <h3>Your recipes stay on your phone</h3>
+              <p class="mute">
+                Your recipe book, shopping list and meal plan are saved on your phone. When you make a recipe, only the
+                video, link or photos you shared for it are sent so the AI can write it.
+              </p>
+            </div>
+            <div>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4M8 8l4-4 4 4"></path>
+                <path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path>
+              </svg>
+              <h3>Backups go where you choose</h3>
+              <p class="mute">Auto backup keeps one backup file up to date in a folder you pick. It is your file.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band inv" id="faq" data-sec="faq">
+        <div class="wrap">
+          <p class="lab mute">FAQ</p>
+          <h2>Questions.</h2>
+          <div class="faq a-faq">
+            <details>
+              <summary>Does it work with TikTok links?</summary>
+              <p>
+                Save the video too; a link alone isn't enough. Save the video to your phone, then share the video file
+                to Forkle. The same goes for Instagram. Forkle is not made by or linked to TikTok or Instagram.
+              </p>
+            </details>
+            <details>
+              <summary>What about recipe websites and cookbooks?</summary>
+              <p>
+                Copy the link to a recipe page and share it to Forkle, or take photos of a cookbook page. Both become
+                the same clean recipe card.
+              </p>
+            </details>
+            <details>
+              <summary>How much does it cost?</summary>
+              <p>Your first 3 recipes are free. After that it is a subscription. The price is coming soon.</p>
+            </details>
+            <details>
+              <summary>Is it on iPhone?</summary>
+              <p>
+                Not yet. Forkle is coming to Google Play first, with iPhone later. Leave your email and we will tell you
+                when it is out.
+              </p>
+            </details>
+            <details>
+              <summary>What gets sent to the AI?</summary>
+              <p>
+                Nothing until you agree. After that, only the video, link or photos you share for a recipe are sent, so
+                the AI can write it. Your recipe book stays on your phone.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="join" data-sec="join">
+        <div class="wrap stack-y">
+          <h2>Be first<br />in the kitchen.</h2>
+          <p class="lede">
+            Forkle is coming to Google Play first, with iPhone later. Leave your email and we'll tell you when it's out.
+          </p>
+          <form class="signup" novalidate="">
+            <label class="lab" for="email-1">Tell me when it's out</label>
+            <div class="row">
+              <input
+                id="email-1"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required=""
+              /><button class="btn pri" type="submit">Tell me when it's out</button>
+            </div>
+            <p class="msg" role="status" aria-live="polite"></p>
+          </form>
+          <div class="btns"><span class="btn sec soon">Get it on Google Play – coming soon</span></div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot inv">
+      <div class="wrap">
+        <a class="logo" href="#top" data-go style="margin-right: 0">Forkle</a>
+        <ul>
+          <li><a href="#privacy-policy">Privacy policy</a></li>
+          <li><a href="#terms">Terms</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <small
+          >© Forkle. Forkle is not made by or linked to TikTok or Instagram. The recipe and lists shown are
+          examples.</small
+        >
+      </div>
+    </footer>
+    <script src="main.js" defer></script>
+  </body>
+</html>

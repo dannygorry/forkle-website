@@ -1,0 +1,28 @@
+# Forkle website
+
+The one-page website for Forkle, the app that turns saved cooking videos, recipe links and cookbook photos into clean recipe cards. Coming soon to Google Play.
+
+Plain HTML, CSS and JavaScript. There is no build step: open `index.html` in a browser, or serve the folder with any static host (GitHub Pages, Netlify, Cloudflare Pages, and so on).
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page: hero, how it works, features, sample recipe, pricing, privacy, FAQ, sign-up, footer. The dish illustration is an inline SVG at the top of `<body>`. |
+| `styles.css` | All styles. Brand tokens (colours for light and dark, spacing, radii, fonts) are at the top: use only those. |
+| `main.js` | The sample recipe card (servings, metric/US, step timers, rating, favourite), the sign-up form check, smooth section links and the active nav item. |
+| `og-image.png` | Link preview image, 1200×630. |
+| `favicon.svg` | Tab icon. |
+
+## Before going live
+
+- **Domain:** `og:image` and `twitter:image` in `index.html` must be full URLs (for example `https://your-domain/og-image.png`) or link previews won't show the image.
+- **Sign-up:** the form only checks the address and shows a message; it sends nothing. Connect it to your mailing-list service in the `submit` handler in `main.js`.
+- **Footer links:** Privacy policy, Terms and Contact are placeholders (`#privacy-policy`, `#terms`, `#contact`). The draft policy and terms live in the app repo's `legal/` folder.
+- **Pictures:** the food is a drawn illustration. Swap in real photography of the finished dish when you have it.
+- **Price:** the pricing section says "Price coming soon". Update it when the subscription price is set.
+
+## Brand rules
+
+- Colours: background `#F4F3F0`, cards `#FFFFFF`, text `#111111`, muted `#6B6862`, borders `#DEDBD4`, panel `#E8E6E1`, warnings `#A63D2F` (warnings only, and always in words too). Dark mode: `#0E0E0D`, `#1A1A18`, `#F2F1EE`, `#9C9991`, `#2E2D2A`.
+- Fonts: headings Barlow Condensed ExtraBold Italic, uppercase; labels Barlow Condensed SemiBold, uppercase, wide spacing; body Inter Regular 16 px.
+- Pill buttons, 20 px card corners with a hairline border. Animations use only transform and opacity and switch off for reduced motion.
+- Don't use TikTok or Instagram logos or colours, and don't invent reviews, user numbers or prices.
