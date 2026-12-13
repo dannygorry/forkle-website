@@ -4,8 +4,8 @@
 
 Effective date: 13 December 2026
 
-Forkle ("the app", "we", "us") is made by the Forkle team. You can contact us about privacy at
-dannygorry97@gmail.com.
+Forkle ("the app", "we", "us") is made by Daniel Gorry. You can contact us about privacy at
+forklerecipes@gmail.com.
 
 This policy explains what the app and the Forkle website do with information about you. In short: there are no accounts, your
 recipe book stays on your phone, and what you share to make a recipe is sent to an AI company only to write
@@ -115,7 +115,7 @@ address in its logs for a short time for security.
 
 Depending on where you live (for example under the UK GDPR, the EU GDPR or Californian law) you can ask to see,
 correct or delete the information about you, to object to or limit how it is used, and to receive a copy. Email
-dannygorry97@gmail.com with the Phone ID shown in Settings, so we can find your records; we can't identify you
+forklerecipes@gmail.com with the Phone ID shown in Settings, so we can find your records; we can't identify you
 otherwise. For the website waitlist, email us from the address you signed up with. You can also complain to your data protection authority (in the UK: the Information Commissioner's
 Office, ico.org.uk).
 
@@ -144,4 +144,4 @@ If we change this policy, we'll update the date at the top and, for important ch
 
 ## Contact
 
-Forkle, dannygorry97@gmail.com
+Daniel Gorry (Forkle), forklerecipes@gmail.com

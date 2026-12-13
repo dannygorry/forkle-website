@@ -4,7 +4,7 @@
 
 Effective date: 13 December 2026
 
-These terms are an agreement between you and the Forkle team ("we", "us") about your use of the
+These terms are an agreement between you and Daniel Gorry, who makes Forkle ("we", "us"), about your use of the
 Forkle app. By using the app you accept them. If you don't, please don't use the app.
 
 ## 1. What the app does
@@ -86,4 +86,4 @@ enforce them. Google is likewise not responsible for the app.
 
 ## Contact
 
-Forkle, dannygorry97@gmail.com
+Daniel Gorry (Forkle), forklerecipes@gmail.com

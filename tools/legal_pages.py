@@ -11,7 +11,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://dannygorry.github.io/forkle-website/'
-EMAIL = 'dannygorry97@gmail.com'
+EMAIL = 'forklerecipes@gmail.com'
 
 HEAD = '''<!doctype html>
 <html lang="en">
