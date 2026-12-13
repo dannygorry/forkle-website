@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy · Forkle</title>
+    <meta name="description" content="What Forkle and its website do with information about you, in plain words." />
+    <link rel="canonical" href="https://dannygorry.github.io/forkle-website/privacy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Forkle" />
+    <meta property="og:title" content="Privacy policy · Forkle" />
+    <meta property="og:description" content="What Forkle and its website do with information about you, in plain words." />
+    <meta property="og:url" content="https://dannygorry.github.io/forkle-website/privacy.html" />
+    <meta property="og:image" content="https://dannygorry.github.io/forkle-website/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Forkle: Saved it? Now cook it. A bowl of crispy chilli beef." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy policy · Forkle" />
+    <meta name="twitter:description" content="What Forkle and its website do with information about you, in plain words." />
+    <meta name="twitter:image" content="https://dannygorry.github.io/forkle-website/og-image.png" />
+    <meta name="theme-color" content="#F4F3F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navb">
+      <nav class="nav wrap" aria-label="Site">
+        <a class="logo" href="./">Forkle</a>
+        <ul>
+          <li><a class="nl" href="./#how">How it works</a></li>
+          <li><a class="nl" href="./#features">Features</a></li>
+          <li><a class="nl" href="./#recipe">Sample</a></li>
+          <li><a class="nl" href="./#pricing">Pricing</a></li>
+          <li><a class="nl" href="./#faq">FAQ</a></li>
+        </ul>
+        <a class="btn pri" href="./#join">Get notified</a>
+      </nav>
+    </header>
+    <main class="band">
+      <article class="wrap doc">
+        <h1>Privacy Policy for Forkle</h1>
+        <p class="lab mute">Effective date: 13 December 2026</p>
+        <p>Forkle ("the app", "we", "us") is made by the Forkle team. You can contact us about privacy at
+        <a href="mailto:dannygorry97@gmail.com">dannygorry97@gmail.com</a>.</p>
+        <p>This policy explains what the app and the Forkle website do with information about you. In short: there are no accounts, your
+        recipe book stays on your phone, and what you share to make a recipe is sent to an AI company only to write
+        that recipe, and only after you agree.</p>
+        <h2>1. What stays on your phone</h2>
+        <p>Your recipes, their photos, your shopping list, your meal plan, your settings and any backups you make are
+        stored on your phone (and in a backup folder or file you choose). We don't receive them. If you delete the app,
+        they are deleted, apart from backups you saved elsewhere.</p>
+        <h2>2. What is sent, and to whom</h2>
+        <h3>To write a recipe (only after you agree)</h3>
+        <p>When you add a recipe, the app sends what you shared so an AI can write the recipe:</p>
+        <ul>
+        <li>the video file you shared, or stills from it and the words the phone heard spoken in it;</li>
+        <li>the post's caption and author name, when the app could read them;</li>
+        <li>a recipe web page the post links to, or a recipe page you shared;</li>
+        <li>photos you took or chose.</li>
+        </ul>
+        <p>The app also sends recipe text when you ask for ingredient swaps, the shopping list or a change of measurements.</p>
+        <p>This goes through our server to <strong>Google (Gemini API)</strong> or, when Gemini can't help, <strong>Anthropic (Claude API)</strong>.
+        They process it on our behalf to write your recipe, under their paid-service terms, which don't allow them to
+        use it to train their AI models. They may keep it for a short time to detect abuse, as their terms describe.
+        Videos uploaded to Google are deleted after the recipe is made (and are removed by Google after 48 hours at most).</p>
+        <p>The app asks for your agreement before anything is sent ("Agree and continue"). You can withdraw it in
+        Settings &gt; AI and your data. Without it the app can't make new recipes, but you can still use your book.</p>
+        <h3>Our server</h3>
+        <p>Our server (hosted by <strong>Supabase</strong>, in the United Kingdom, in London)
+        passes requests to the AI companies, so the app never holds their keys. It knows your phone only by a random ID
+        the app makes when first started (shown in Settings as "Phone ID"). It stores:</p>
+        <ul>
+        <li>that random ID, your phone's platform (Android or iOS), and when it was first and last seen;</li>
+        <li>whether you subscribe, and how many free recipes you have used;</li>
+        <li>the result of Google Play Integrity (or Apple App Attest), which checks requests come from the real app;</li>
+        <li>for each AI request: what kind of request it was, which AI and model, its size and cost, whether it worked,
+          and a random reference to the recipe, so we can keep within the plan limits and the cost of the service.</li>
+        </ul>
+        <p>It does <strong>not</strong> store your videos, photos, captions or recipes. Like any web service, our hosting provider
+        handles your IP address to connect you; we don't save it in our tables.</p>
+        <h3>Subscriptions</h3>
+        <p>Purchases are made through <strong>Google Play</strong> or the <strong>Apple App Store</strong>; we never see your payment details.
+        <strong>RevenueCat</strong> manages subscriptions for us and receives the random ID, your purchase history for this app
+        and basic device information, to tell the app whether you subscribe.</p>
+        <h3>Crash reports</h3>
+        <p>If the app crashes, a report is sent to <strong>Sentry</strong> (Functional Software, Inc.) so we can fix it: the error,
+        the app version, your phone model and operating system. Reports don't include your IP address, the links you
+        add, or your recipes.</p>
+        <h3>Reading links and play-integrity checks</h3>
+        <p>To read a post you share, the phone asks the website it comes from (for example TikTok's official oEmbed
+        service, or a recipe site) for the page or its caption. Those sites see that request as they would any visit.
+        Google Play Integrity (Android) and Apple App Attest (iPhone) are used to check the app is genuine.</p>
+        <h3>Notifications and microphone</h3>
+        <p>Notifications are shown by the phone itself and aren't sent through us. When a video has to be "listened to"
+        on the phone, the app uses the phone's speech recognition on the video's sound. It never records you. On some
+        phones, speech recognition is provided by Google or Apple and may be processed by them under their own terms.</p>
+        <h3>The website and its waitlist</h3>
+        <p>The Forkle website is hosted by <strong>GitHub Pages</strong> (GitHub, Inc.), which handles your IP address to deliver the
+        pages and may keep it in its logs for security. The site loads its fonts from <strong>Google Fonts</strong>, so your browser
+        also connects to Google. The site uses no cookies, analytics or advertising trackers.</p>
+        <p>If you join the waitlist ("Tell me when it's out"), we store your email address and the date you signed up on
+        our server (Supabase, London). We use it only to tell you when Forkle is out, and we don't share it.</p>
+        <h2>3. Why we use it (legal bases)</h2>
+        <ul>
+        <li>To provide the app you asked for, including making recipes and checking your plan: performance of our
+          contract with you.</li>
+        <li>To send your content to an AI company: your consent, which you can withdraw at any time.</li>
+        <li>To prevent abuse, keep costs under control and fix crashes: our legitimate interests in running a
+          reliable, affordable service.</li>
+        <li>To keep records of purchases: legal obligations (for example tax).</li>
+        <li>To email you when Forkle is out, if you join the waitlist: your consent, which you can withdraw at any time.</li>
+        </ul>
+        <h2>4. How long we keep it</h2>
+        <ul>
+        <li>The server's records under your random ID: while you use the app and for 24 months after your last use,
+          then deleted.</li>
+        <li>Purchase records: as long as the law requires (6 years for tax).</li>
+        <li>Crash reports: 90 days in Sentry.</li>
+        <li>Videos uploaded for a recipe: deleted after the recipe is made, and at most 48 hours.</li>
+        <li>Waitlist emails: until we have told you Forkle is out (and at most 6 months after that), or sooner if you ask
+          us to remove yours.</li>
+        </ul>
+        <h2>5. Your rights</h2>
+        <p>Depending on where you live (for example under the UK GDPR, the EU GDPR or Californian law) you can ask to see,
+        correct or delete the information about you, to object to or limit how it is used, and to receive a copy. Email
+        <a href="mailto:dannygorry97@gmail.com">dannygorry97@gmail.com</a> with the Phone ID shown in Settings, so we can find your records; we can't identify you
+        otherwise. For the website waitlist, email us from the address you signed up with. You can also complain to your data protection authority (in the UK: the Information Commissioner's
+        Office, ico.org.uk).</p>
+        <p>We don't sell your information or share it for advertising. The app has no ads and no advertising trackers.</p>
+        <h2>6. Transfers outside your country</h2>
+        <p>Google, Anthropic, RevenueCat and Sentry may process information in the United States and other countries. We rely on the safeguards the law requires, such as the UK International Data Transfer Addendum, EU Standard
+        Contractual Clauses or the UK Extension to the EU-US Data Privacy Framework, and the providers' data processing
+        terms to protect it.</p>
+        <h2>7. Children</h2>
+        <p>The app isn't directed at children under 13, and we don't knowingly collect
+        information from them.</p>
+        <h2>8. Security</h2>
+        <p>Requests between the app and our server are encrypted (HTTPS). Only we can reach the server's records.
+        No method is perfectly secure, but we take reasonable steps to protect your information.</p>
+        <h2>9. Changes</h2>
+        <p>If we change this policy, we'll update the date at the top and, for important changes, tell you in the app.</p>
+        <h2>Contact</h2>
+        <p>Forkle, <a href="mailto:dannygorry97@gmail.com">dannygorry97@gmail.com</a></p>
+      </article>
+    </main>
+    <footer class="foot inv">
+      <div class="wrap">
+        <a class="logo" href="./" style="margin-right: 0">Forkle</a>
+        <ul>
+          <li><a href="privacy.html" aria-current="page">Privacy policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <small>© Forkle. Forkle is not made by or linked to TikTok or Instagram.</small>
+      </div>
+    </footer>
+  </body>
+</html>

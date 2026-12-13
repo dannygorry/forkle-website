@@ -17,6 +17,7 @@ One-time setup in the repository: **Settings > Pages > Build and deployment > So
 | `main.js` | The sample recipe card (servings, metric/US, step timers, rating, favourite), the sign-up form check, smooth section links and the active nav item. |
 | `og-image.png` | Link preview image, 1200×630. |
 | `favicon.svg` | Tab icon. |
+| `privacy.html`, `terms.html`, `contact.html` | Legal and contact pages, built from `legal/*.md` by `tools/legal_pages.py`. |
 
 ## Sign-ups
 
@@ -26,10 +27,13 @@ The "Tell me when it's out" form adds the email to the `waitlist` table in the a
 - Emails are stored lower-cased; signing up twice is ignored. A hidden field catches simple bots.
 - To get the list: Supabase dashboard > Table Editor > `waitlist` > Export to CSV, or run `select email, created_at from waitlist order by created_at`.
 
+## Privacy policy and terms
+
+The texts live in the app repo (`recipe-maker-main/legal/`), which the app links to. To change them: edit them there, copy them into `legal/` here, then run `pip install markdown && python3 tools/legal_pages.py` and commit the rebuilt pages. Don't edit `privacy.html` or `terms.html` by hand.
+
 ## Before going live
 
 - **Domain:** `og:image` and `twitter:image` in `index.html` point at the GitHub Pages address. If you move to your own domain, change them to the new full URL.
-- **Footer links:** Privacy policy, Terms and Contact are placeholders (`#privacy-policy`, `#terms`, `#contact`). The draft policy and terms live in the app repo's `legal/` folder.
 - **Pictures:** the food is a drawn illustration. Swap in real photography of the finished dish when you have it.
 - **Price:** the pricing section says "Price coming soon". Update it when the subscription price is set.
 

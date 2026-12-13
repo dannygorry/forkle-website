@@ -881,3 +881,48 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- legal and contact pages ---------- */
+.doc > * {
+  max-width: 44rem;
+}
+.doc h1 {
+  font-size: clamp(48px, 9vw, 112px);
+  line-height: 0.86;
+  margin-bottom: var(--s5);
+}
+.doc h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  margin: var(--s7) 0 var(--s3);
+}
+.doc h3 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  margin: var(--s6) 0 var(--s2);
+}
+.doc p,
+.doc ul {
+  margin-bottom: var(--s4);
+}
+.doc ul {
+  padding-left: var(--s5);
+}
+.doc li + li {
+  margin-top: var(--s2);
+}
+.doc strong {
+  font-weight: 600;
+}
+.doc a {
+  text-underline-offset: 0.2em;
+}
+.doc .mail {
+  font: 800 italic clamp(28px, 5vw, 48px) / 1 var(--hf);
+  overflow-wrap: anywhere;
+  margin: var(--s6) 0 var(--s7);
+}
+.doc .mail a {
+  text-decoration-thickness: 3px;
+}
+.foot a[aria-current='page'] {
+  font-weight: 600;
+}
