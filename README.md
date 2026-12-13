@@ -2,7 +2,13 @@
 
 The one-page website for Forkle, the app that turns saved cooking videos, recipe links and cookbook photos into clean recipe cards. Coming soon to Google Play.
 
-Plain HTML, CSS and JavaScript. There is no build step: open `index.html` in a browser, or serve the folder with any static host (GitHub Pages, Netlify, Cloudflare Pages, and so on).
+Plain HTML, CSS and JavaScript. There is no build step: open `index.html` in a browser.
+
+## Hosting
+
+The site is published with GitHub Pages by `.github/workflows/pages.yml` on every push to `main`, at https://dannygorry.github.io/forkle-website/.
+
+One-time setup in the repository: **Settings > Pages > Build and deployment > Source: GitHub Actions**. Then re-run the workflow from the Actions tab (or push a commit).
 
 | File | What it is |
 | --- | --- |
@@ -14,7 +20,7 @@ Plain HTML, CSS and JavaScript. There is no build step: open `index.html` in a b
 
 ## Before going live
 
-- **Domain:** `og:image` and `twitter:image` in `index.html` must be full URLs (for example `https://your-domain/og-image.png`) or link previews won't show the image.
+- **Domain:** `og:image` and `twitter:image` in `index.html` point at the GitHub Pages address. If you move to your own domain, change them to the new full URL.
 - **Sign-up:** the form only checks the address and shows a message; it sends nothing. Connect it to your mailing-list service in the `submit` handler in `main.js`.
 - **Footer links:** Privacy policy, Terms and Contact are placeholders (`#privacy-policy`, `#terms`, `#contact`). The draft policy and terms live in the app repo's `legal/` folder.
 - **Pictures:** the food is a drawn illustration. Swap in real photography of the finished dish when you have it.
