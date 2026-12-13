@@ -80,11 +80,14 @@ phones, speech recognition is provided by Google or Apple and may be processed b
 ### The website and its waitlist
 
 The Forkle website is hosted by **GitHub Pages** (GitHub, Inc.), which handles your IP address to deliver the
-pages and may keep it in its logs for security. Everything on the site, fonts included, comes from GitHub Pages:
-your browser doesn't connect to anyone else. The site uses no cookies, analytics or advertising trackers.
+pages and may keep it in its logs for security. Everything on the site, fonts included, comes from GitHub Pages,
+except the waitlist form (below). The site uses no cookies, analytics or advertising trackers.
 
-If you join the waitlist ("Tell me when it's out"), we store your email address and the date you signed up on
-our server (Supabase, London). We use it only to tell you when Forkle is out, and we don't share it.
+If you join the waitlist ("Tell me when it's out"), your browser sends your email address straight to our
+server (Supabase, London), which also sees your IP address. We store your email address and the date you signed
+up, and use them only to tell you when Forkle is out; we don't share them. To stop people signing up others in
+bulk, we keep a scrambled (hashed) form of your IP address for up to a day. Supabase may also keep your IP
+address in its logs for a short time for security.
 
 ## 3. Why we use it (legal bases)
 
@@ -93,18 +96,20 @@ our server (Supabase, London). We use it only to tell you when Forkle is out, an
 - To send your content to an AI company: your consent, which you can withdraw at any time.
 - To prevent abuse, keep costs under control and fix crashes: our legitimate interests in running a
   reliable, affordable service.
-- To keep records of purchases: legal obligations (for example tax).
 - To email you when Forkle is out, if you join the waitlist: your consent, which you can withdraw at any time.
 
 ## 4. How long we keep it
 
-- The server's records under your random ID: while you use the app and for 24 months after your last use,
-  then deleted.
-- Purchase records: as long as the law requires (6 years for tax).
+- The server's records under your random ID: while you use the app and for 24 months after your last use.
+  Then they are deleted, except the random ID and the number of free recipes it has used, so the free recipes
+  can't be claimed twice.
+- Purchase records: we don't keep them ourselves. Google, Apple and RevenueCat keep them under their own
+  policies, as long as the law requires (for example 6 years for tax).
 - Crash reports: 90 days in Sentry.
 - Videos uploaded for a recipe: deleted after the recipe is made, and at most 48 hours.
-- Waitlist emails: until we have told you Forkle is out (and at most 6 months after that), or sooner if you ask
-  us to remove yours.
+- Waitlist emails: until we have told you Forkle is out, then deleted automatically 6 months later, or sooner
+  if you ask us to remove yours.
+- Scrambled IP addresses from the waitlist form: up to a day.
 
 ## 5. Your rights
 
@@ -125,7 +130,7 @@ the UK Extension to the EU-US Data Privacy Framework or the UK International Dat
 
 ## 7. Children
 
-The app isn't directed at children under 13, and we don't knowingly collect
+The app isn't directed at children under 16, and we don't knowingly collect
 information from them.
 
 ## 8. Security

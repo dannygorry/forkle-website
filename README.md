@@ -27,7 +27,8 @@ The "Tell me when it's out" form adds the email to the `waitlist` table in the a
 - The key in `main.js` is Supabase's publishable key, which is meant to be public. It can only call `join_waitlist`; nobody can read the list with it.
 - Emails are stored lower-cased; signing up twice is ignored. A hidden field catches simple bots.
 - To get the list: Supabase dashboard > Table Editor > `waitlist` > Export to CSV, or run `select email, created_at from waitlist order by created_at`.
-- **After the launch email:** the privacy policy promises to delete waitlist emails within 6 months of telling people Forkle is out. Run `delete from waitlist;` in the Supabase SQL editor once you've sent it (and remove anyone who asks sooner: `delete from waitlist where email = 'their@address';`).
+- Sign-ups are limited to 5 an hour from one IP address and 200 an hour in all. IPs are kept only as a salted hash, for a day.
+- **After the launch email:** record when you sent it, in the Supabase SQL editor: `insert into app_config (key, value) values ('launch_email_sent_at', now()::text);`. The daily clean-up job deletes the whole waitlist 6 months later, as the privacy policy promises. Remove anyone who asks sooner with `delete from waitlist where email = 'their@address';`.
 
 ## Privacy policy and terms
 

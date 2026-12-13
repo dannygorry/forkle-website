@@ -167,6 +167,8 @@
       if (r.ok) done();
       else if (r.status === 400)
         say(f, true, '<span><b>That email address was not accepted.</b> Check it and try again.</span>');
+      else if (r.status === 429)
+        say(f, true, '<span><b>Too many sign-ups from your connection.</b> Please try again in an hour.</span>');
       else throw new Error(String(r.status));
     } catch {
       say(f, true, '<span><b>Could not sign you up just now.</b> Check your connection and try again.</span>');

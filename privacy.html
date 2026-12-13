@@ -102,10 +102,13 @@
         phones, speech recognition is provided by Google or Apple and may be processed by them under their own terms.</p>
         <h3>The website and its waitlist</h3>
         <p>The Forkle website is hosted by <strong>GitHub Pages</strong> (GitHub, Inc.), which handles your IP address to deliver the
-        pages and may keep it in its logs for security. Everything on the site, fonts included, comes from GitHub Pages:
-        your browser doesn't connect to anyone else. The site uses no cookies, analytics or advertising trackers.</p>
-        <p>If you join the waitlist ("Tell me when it's out"), we store your email address and the date you signed up on
-        our server (Supabase, London). We use it only to tell you when Forkle is out, and we don't share it.</p>
+        pages and may keep it in its logs for security. Everything on the site, fonts included, comes from GitHub Pages,
+        except the waitlist form (below). The site uses no cookies, analytics or advertising trackers.</p>
+        <p>If you join the waitlist ("Tell me when it's out"), your browser sends your email address straight to our
+        server (Supabase, London), which also sees your IP address. We store your email address and the date you signed
+        up, and use them only to tell you when Forkle is out; we don't share them. To stop people signing up others in
+        bulk, we keep a scrambled (hashed) form of your IP address for up to a day. Supabase may also keep your IP
+        address in its logs for a short time for security.</p>
         <h2>3. Why we use it (legal bases)</h2>
         <ul>
         <li>To provide the app you asked for, including making recipes and checking your plan: performance of our
@@ -113,18 +116,20 @@
         <li>To send your content to an AI company: your consent, which you can withdraw at any time.</li>
         <li>To prevent abuse, keep costs under control and fix crashes: our legitimate interests in running a
           reliable, affordable service.</li>
-        <li>To keep records of purchases: legal obligations (for example tax).</li>
         <li>To email you when Forkle is out, if you join the waitlist: your consent, which you can withdraw at any time.</li>
         </ul>
         <h2>4. How long we keep it</h2>
         <ul>
-        <li>The server's records under your random ID: while you use the app and for 24 months after your last use,
-          then deleted.</li>
-        <li>Purchase records: as long as the law requires (6 years for tax).</li>
+        <li>The server's records under your random ID: while you use the app and for 24 months after your last use.
+          Then they are deleted, except the random ID and the number of free recipes it has used, so the free recipes
+          can't be claimed twice.</li>
+        <li>Purchase records: we don't keep them ourselves. Google, Apple and RevenueCat keep them under their own
+          policies, as long as the law requires (for example 6 years for tax).</li>
         <li>Crash reports: 90 days in Sentry.</li>
         <li>Videos uploaded for a recipe: deleted after the recipe is made, and at most 48 hours.</li>
-        <li>Waitlist emails: until we have told you Forkle is out (and at most 6 months after that), or sooner if you ask
-          us to remove yours.</li>
+        <li>Waitlist emails: until we have told you Forkle is out, then deleted automatically 6 months later, or sooner
+          if you ask us to remove yours.</li>
+        <li>Scrambled IP addresses from the waitlist form: up to a day.</li>
         </ul>
         <h2>5. Your rights</h2>
         <p>Depending on where you live (for example under the UK GDPR, the EU GDPR or Californian law) you can ask to see,
@@ -139,7 +144,7 @@
         for people in the EU, the EU-US Data Privacy Framework or EU Standard Contractual Clauses; for people in the UK,
         the UK Extension to the EU-US Data Privacy Framework or the UK International Data Transfer Addendum.</p>
         <h2>7. Children</h2>
-        <p>The app isn't directed at children under 13, and we don't knowingly collect
+        <p>The app isn't directed at children under 16, and we don't knowingly collect
         information from them.</p>
         <h2>8. Security</h2>
         <p>Requests between the app and our server are encrypted (HTTPS). Only we can reach the server's records.
