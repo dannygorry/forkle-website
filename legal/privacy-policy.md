@@ -1,5 +1,7 @@
 # Privacy Policy for Forkle
 
+> **Draft.** This policy has not yet been checked by a lawyer and may change before Forkle launches.
+
 Effective date: 13 December 2026
 
 Forkle ("the app", "we", "us") is made by the Forkle team. You can contact us about privacy at
@@ -78,8 +80,8 @@ phones, speech recognition is provided by Google or Apple and may be processed b
 ### The website and its waitlist
 
 The Forkle website is hosted by **GitHub Pages** (GitHub, Inc.), which handles your IP address to deliver the
-pages and may keep it in its logs for security. The site loads its fonts from **Google Fonts**, so your browser
-also connects to Google. The site uses no cookies, analytics or advertising trackers.
+pages and may keep it in its logs for security. Everything on the site, fonts included, comes from GitHub Pages:
+your browser doesn't connect to anyone else. The site uses no cookies, analytics or advertising trackers.
 
 If you join the waitlist ("Tell me when it's out"), we store your email address and the date you signed up on
 our server (Supabase, London). We use it only to tell you when Forkle is out, and we don't share it.
@@ -116,9 +118,10 @@ We don't sell your information or share it for advertising. The app has no ads a
 
 ## 6. Transfers outside your country
 
-Google, Anthropic, RevenueCat and Sentry may process information in the United States and other countries. We rely on the safeguards the law requires, such as the UK International Data Transfer Addendum, EU Standard
-Contractual Clauses or the UK Extension to the EU-US Data Privacy Framework, and the providers' data processing
-terms to protect it.
+Google, Anthropic, RevenueCat, Sentry and GitHub may process information in the United States and other
+countries. We rely on the safeguards the law requires and the providers' data processing terms to protect it:
+for people in the EU, the EU-US Data Privacy Framework or EU Standard Contractual Clauses; for people in the UK,
+the UK Extension to the EU-US Data Privacy Framework or the UK International Data Transfer Addendum.
 
 ## 7. Children
 

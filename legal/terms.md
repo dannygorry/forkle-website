@@ -1,5 +1,7 @@
 # Terms of Use for Forkle
 
+> **Draft.** This text has not yet been checked by a lawyer and may change before Forkle launches.
+
 Effective date: 13 December 2026
 
 These terms are an agreement between you and the Forkle team ("we", "us") about your use of the

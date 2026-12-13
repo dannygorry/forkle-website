@@ -22,12 +22,7 @@
     <meta name="theme-color" content="#F4F3F0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Inter:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -47,6 +42,9 @@
     <main class="band">
       <article class="wrap doc">
         <h1>Privacy Policy for Forkle</h1>
+        <blockquote>
+        <p><strong>Draft.</strong> This policy has not yet been checked by a lawyer and may change before Forkle launches.</p>
+        </blockquote>
         <p class="lab mute">Effective date: 13 December 2026</p>
         <p>Forkle ("the app", "we", "us") is made by the Forkle team. You can contact us about privacy at
         <a href="mailto:dannygorry97@gmail.com">dannygorry97@gmail.com</a>.</p>
@@ -104,8 +102,8 @@
         phones, speech recognition is provided by Google or Apple and may be processed by them under their own terms.</p>
         <h3>The website and its waitlist</h3>
         <p>The Forkle website is hosted by <strong>GitHub Pages</strong> (GitHub, Inc.), which handles your IP address to deliver the
-        pages and may keep it in its logs for security. The site loads its fonts from <strong>Google Fonts</strong>, so your browser
-        also connects to Google. The site uses no cookies, analytics or advertising trackers.</p>
+        pages and may keep it in its logs for security. Everything on the site, fonts included, comes from GitHub Pages:
+        your browser doesn't connect to anyone else. The site uses no cookies, analytics or advertising trackers.</p>
         <p>If you join the waitlist ("Tell me when it's out"), we store your email address and the date you signed up on
         our server (Supabase, London). We use it only to tell you when Forkle is out, and we don't share it.</p>
         <h2>3. Why we use it (legal bases)</h2>
@@ -136,9 +134,10 @@
         Office, ico.org.uk).</p>
         <p>We don't sell your information or share it for advertising. The app has no ads and no advertising trackers.</p>
         <h2>6. Transfers outside your country</h2>
-        <p>Google, Anthropic, RevenueCat and Sentry may process information in the United States and other countries. We rely on the safeguards the law requires, such as the UK International Data Transfer Addendum, EU Standard
-        Contractual Clauses or the UK Extension to the EU-US Data Privacy Framework, and the providers' data processing
-        terms to protect it.</p>
+        <p>Google, Anthropic, RevenueCat, Sentry and GitHub may process information in the United States and other
+        countries. We rely on the safeguards the law requires and the providers' data processing terms to protect it:
+        for people in the EU, the EU-US Data Privacy Framework or EU Standard Contractual Clauses; for people in the UK,
+        the UK Extension to the EU-US Data Privacy Framework or the UK International Data Transfer Addendum.</p>
         <h2>7. Children</h2>
         <p>The app isn't directed at children under 13, and we don't knowingly collect
         information from them.</p>

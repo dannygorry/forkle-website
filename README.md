@@ -17,6 +17,7 @@ One-time setup in the repository: **Settings > Pages > Build and deployment > So
 | `main.js` | The sample recipe card (servings, metric/US, step timers, rating, favourite), the sign-up form check, smooth section links and the active nav item. |
 | `og-image.png` | Link preview image, 1200×630. |
 | `favicon.svg` | Tab icon. |
+| `fonts/` | Barlow Condensed and Inter (latin subset, SIL Open Font Licence), served from the site so visitors don't connect to Google. |
 | `privacy.html`, `terms.html`, `contact.html` | Legal and contact pages, built from `legal/*.md` by `tools/legal_pages.py`. |
 
 ## Sign-ups
@@ -26,6 +27,7 @@ The "Tell me when it's out" form adds the email to the `waitlist` table in the a
 - The key in `main.js` is Supabase's publishable key, which is meant to be public. It can only call `join_waitlist`; nobody can read the list with it.
 - Emails are stored lower-cased; signing up twice is ignored. A hidden field catches simple bots.
 - To get the list: Supabase dashboard > Table Editor > `waitlist` > Export to CSV, or run `select email, created_at from waitlist order by created_at`.
+- **After the launch email:** the privacy policy promises to delete waitlist emails within 6 months of telling people Forkle is out. Run `delete from waitlist;` in the Supabase SQL editor once you've sent it (and remove anyone who asks sooner: `delete from waitlist where email = 'their@address';`).
 
 ## Privacy policy and terms
 
