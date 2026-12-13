@@ -203,6 +203,19 @@ a {
 .signup .btn {
   flex: 0 0 auto;
 }
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+.fine {
+  margin-top: var(--s2);
+  font-size: 14px;
+  color: var(--mute);
+}
 .msg {
   margin-top: var(--s3);
   min-height: 1.55em;

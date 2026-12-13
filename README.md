@@ -18,10 +18,17 @@ One-time setup in the repository: **Settings > Pages > Build and deployment > So
 | `og-image.png` | Link preview image, 1200×630. |
 | `favicon.svg` | Tab icon. |
 
+## Sign-ups
+
+The "Tell me when it's out" form adds the email to the `waitlist` table in the app's Supabase project (`recipe-maker`), through the `join_waitlist` function. The schema is in the app repo: `supabase/migrations/20261213130000_waitlist.sql`.
+
+- The key in `main.js` is Supabase's publishable key, which is meant to be public. It can only call `join_waitlist`; nobody can read the list with it.
+- Emails are stored lower-cased; signing up twice is ignored. A hidden field catches simple bots.
+- To get the list: Supabase dashboard > Table Editor > `waitlist` > Export to CSV, or run `select email, created_at from waitlist order by created_at`.
+
 ## Before going live
 
 - **Domain:** `og:image` and `twitter:image` in `index.html` point at the GitHub Pages address. If you move to your own domain, change them to the new full URL.
-- **Sign-up:** the form only checks the address and shows a message; it sends nothing. Connect it to your mailing-list service in the `submit` handler in `main.js`.
 - **Footer links:** Privacy policy, Terms and Contact are placeholders (`#privacy-policy`, `#terms`, `#contact`). The draft policy and terms live in the app repo's `legal/` folder.
 - **Pictures:** the food is a drawn illustration. Swap in real photography of the finished dish when you have it.
 - **Price:** the pricing section says "Price coming soon". Update it when the subscription price is set.

@@ -129,20 +129,51 @@
     render();
   });
 
-  // Sign-up: not connected to a mailing list yet. Hook the real service in here.
-  document.addEventListener('submit', (e) => {
+  // Sign-up: adds the email to the waitlist table in Forkle's Supabase project (supabase/migrations/*_waitlist.sql
+  // in the app repo). The publishable key is meant to be public: it can only call join_waitlist(), not read the list.
+  const WAITLIST = 'https://aygaiwxnofhbqrgmygan.supabase.co/rest/v1/rpc/join_waitlist';
+  const KEY = 'sb_publishable_vZ4kisdifUgQyhbZbbdu9g_ZAzlPGPc';
+  const say = (f, bad, html) => {
+    const i = $('input[type=email]', f);
+    f.classList.toggle('bad', bad);
+    i.setAttribute('aria-invalid', String(bad));
+    $('.msg', f).innerHTML = html;
+    if (bad) i.focus();
+  };
+  document.addEventListener('submit', async (e) => {
     const f = e.target.closest('.signup');
     if (!f) return;
     e.preventDefault();
-    const i = $('input', f),
-      m = $('.msg', f);
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim());
-    f.classList.toggle('bad', !ok);
-    i.setAttribute('aria-invalid', String(!ok));
-    m.innerHTML = ok
-      ? 'Thanks, you are on the list. <span class="mute">(Sign-up is not connected yet: nothing was sent.)</span>'
-      : '<span><b>Check your email address.</b> It should look like name@example.com.</span>';
-    if (!ok) i.focus();
+    const btn = $('button', f);
+    if (btn.disabled) return;
+    const email = $('input[type=email]', f).value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      say(f, true, '<span><b>Check your email address.</b> It should look like name@example.com.</span>');
+      return;
+    }
+    const done = () => {
+      say(f, false, 'Thanks, you are on the list. We will email you when Forkle is out.');
+      $('input[type=email]', f).value = '';
+    };
+    if ($('.hp', f).value) return done(); // filled in by a bot: pretend it worked
+    btn.disabled = true;
+    f.setAttribute('aria-busy', 'true');
+    try {
+      const r = await fetch(WAITLIST, {
+        method: 'POST',
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_email: email }),
+      });
+      if (r.ok) done();
+      else if (r.status === 400)
+        say(f, true, '<span><b>That email address was not accepted.</b> Check it and try again.</span>');
+      else throw new Error(String(r.status));
+    } catch {
+      say(f, true, '<span><b>Could not sign you up just now.</b> Check your connection and try again.</span>');
+    } finally {
+      btn.disabled = false;
+      f.removeAttribute('aria-busy');
+    }
   });
 
   // Active nav item
