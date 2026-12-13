@@ -78,6 +78,8 @@
         <ul>
         <li>that random ID, your phone's platform (Android or iOS), and when it was first and last seen;</li>
         <li>whether you subscribe, and how many free recipes you have used;</li>
+        <li>when you watch an ad for a recipe: AdMob's reference for that reward, the ad unit, and when it was earned and
+          used;</li>
         <li>the result of Google Play Integrity (or Apple App Attest), which checks requests come from the real app;</li>
         <li>for each AI request: what kind of request it was, which AI and model, its size and cost, whether it worked,
           and a random reference to the recipe, so we can keep within the plan limits and the cost of the service.</li>
@@ -88,6 +90,18 @@
         <p>Purchases are made through <strong>Google Play</strong> or the <strong>Apple App Store</strong>; we never see your payment details.
         <strong>RevenueCat</strong> manages subscriptions for us and receives the random ID, your purchase history for this app
         and basic device information, to tell the app whether you subscribe.</p>
+        <h3>Ads (only if you choose to watch one)</h3>
+        <p>Once your free recipes are used, you can watch a short ad to make another recipe. The app shows no other ads,
+        and none at all unless you tap "Watch an ad for a recipe". Ads are served by <strong>Google AdMob</strong> (Google LLC, or
+        Google Ireland Limited in the EEA, UK and Switzerland). When the app loads an ad, the Google Mobile Ads SDK on
+        your phone sends Google your IP address, your phone's advertising ID, basic device and app information, and how
+        you interact with the ad, to show the ad, measure it, prevent fraud and, if you agree, personalise ads. When you
+        finish an ad, Google tells our server, with the app's random ID, so the recipe can be added; our server never
+        receives your advertising ID.</p>
+        <p>If you are in the EEA, the UK or Switzerland (or another place where the law requires it), Google's consent form
+        asks you before any ad is loaded, and you can change your choice in Settings &gt; Your plan &gt; Ad privacy choices. You
+        can also reset or delete your advertising ID in your phone's settings. How Google uses this information is
+        explained at policies.google.com/technologies/partner-sites.</p>
         <h3>Crash reports</h3>
         <p>If the app crashes, a report is sent to <strong>Sentry</strong> (Functional Software, Inc.) so we can fix it: the error,
         the app version, your phone model and operating system. Reports don't include your IP address, the links you
@@ -116,6 +130,9 @@
         <li>To send your content to an AI company: your consent, which you can withdraw at any time.</li>
         <li>To prevent abuse, keep costs under control and fix crashes: our legitimate interests in running a
           reliable, affordable service.</li>
+        <li>To show an ad you asked to watch and add the recipe it earns: performance of our contract with you. Google's
+          use of your device's information and advertising ID for ads relies on your consent where the law requires it
+          (the consent form above).</li>
         <li>To email you when Forkle is out, if you join the waitlist: your consent, which you can withdraw at any time.</li>
         </ul>
         <h2>4. How long we keep it</h2>
@@ -130,6 +147,7 @@
         <li>Waitlist emails: until we have told you Forkle is out, then deleted automatically 6 months later, or sooner
           if you ask us to remove yours.</li>
         <li>Scrambled IP addresses from the waitlist form: up to a day.</li>
+        <li>Ad rewards (AdMob's reference, ad unit and dates): 30 days. Google keeps ad data under its own policies.</li>
         </ul>
         <h2>5. Your rights</h2>
         <p>Depending on where you live (for example under the UK GDPR, the EU GDPR or Californian law) you can ask to see,
@@ -137,9 +155,10 @@
         <a href="mailto:forklerecipes@gmail.com">forklerecipes@gmail.com</a> with the Phone ID shown in Settings, so we can find your records; we can't identify you
         otherwise. For the website waitlist, email us from the address you signed up with. You can also complain to your data protection authority (in the UK: the Information Commissioner's
         Office, ico.org.uk).</p>
-        <p>We don't sell your information or share it for advertising. The app has no ads and no advertising trackers.</p>
+        <p>We don't sell your information. The only advertising in the app is the optional ad you can watch for a recipe,
+        described above; we don't share anything else with advertisers.</p>
         <h2>6. Transfers outside your country</h2>
-        <p>Google, Anthropic, RevenueCat, Sentry and GitHub may process information in the United States and other
+        <p>Google (including AdMob), Anthropic, RevenueCat, Sentry and GitHub may process information in the United States and other
         countries. We rely on the safeguards the law requires and the providers' data processing terms to protect it:
         for people in the EU, the EU-US Data Privacy Framework or EU Standard Contractual Clauses; for people in the UK,
         the UK Extension to the EU-US Data Privacy Framework or the UK International Data Transfer Addendum.</p>

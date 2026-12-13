@@ -12,10 +12,13 @@ Forkle app. By using the app you accept them. If you don't, please don't use the
 Forkle turns cooking videos, posts, recipe pages and photos you share into recipes, using AI from Google
 and Anthropic. Your recipe book is kept on your phone.
 
-## 2. Free recipes and subscriptions
+## 2. Free recipes, ads and subscriptions
 
-- You can make 3 recipes free. After that, making new recipes needs a subscription. Your book, cook mode,
-  meal plan and shopping list keep working without one.
+- You can make 3 recipes free. After that, you can watch a short ad to make another recipe (up to 3 a day; a
+  recipe earned this way must be used within 7 days), or subscribe. Your book, cook mode, meal plan and
+  shopping list keep working without either.
+- A recipe from an ad counts only when the ad was watched to the end and Google has confirmed it. Ads may not
+  always be available, and we may change or end the ad option or its daily number.
 - A subscription includes up to 100 new recipes each calendar month (UTC), and fair use of swaps, the
   shopping list and conversions. We may limit use that is far beyond normal personal cooking, to keep the
   service affordable.
